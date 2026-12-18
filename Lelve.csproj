@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <PublishDir>$(MSBuildThisFileDirectory)build\</PublishDir>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)obj\out\</BaseOutputPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Lelve</RootNamespace>
+    <AssemblyName>Lelve</AssemblyName>
+    <StartupObject>Lelve.Program</StartupObject>
+    <ApplicationIcon>lelve.ico</ApplicationIcon>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <LelveSigningCert>$(MSBuildThisFileDirectory)signing\Lelve.cer</LelveSigningCert>
+    <LelveSignScript>$(MSBuildThisFileDirectory)signing\sign.ps1</LelveSignScript>
+  </PropertyGroup>
+
+  <Target Name="SignLelveExe" AfterTargets="GenerateSingleFileBundle" Condition="'$(SignAppHost)' != 'false'">
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(LelveSignScript)&quot; -Exe &quot;$(PublishDir)$(AssemblyName).exe&quot; -Cer &quot;$(LelveSigningCert)&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="libs\gep_rainbowsixsiege.dll" LogicalName="Lelve.gep_rainbowsixsiege.dll" />
+    <EmbeddedResource Include="libs\libowgameevents.dll" LogicalName="Lelve.libowgameevents.dll" />
+    <EmbeddedResource Include="libs\OWGameEventsConsumer.dll" LogicalName="Lelve.OWGameEventsConsumer.dll" />
+    <EmbeddedResource Include="libs\Lelve.cer" LogicalName="Lelve.Lelve.cer" />
+  </ItemGroup>
+
+</Project>
